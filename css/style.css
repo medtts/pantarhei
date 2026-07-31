@@ -457,9 +457,10 @@ p.lead-text {
     font-family: 'Consolas', 'Monaco', monospace;
     font-size: 1rem;
     color: var(--accent-color);
-    letter-spacing: 0.2em;
+    letter-spacing: 0.1em;
     text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
     white-space: pre-wrap;
+    padding: 0 20px;
 }
 
 /* ローダー非表示用クラス */
@@ -850,7 +851,7 @@ p.lead-text {
    -------------------------------------------------------------------------- */
 .roadmap-container {
     max-width: 1000px;
-    margin: 60px auto 20px; /* 下のデータパネルとの余白を調整 */
+    margin: 60px auto 40px; /* 下のデータパネルとの余白を調整 */
     position: relative;
     display: grid;
     /* 4つのステップを均等に横並びにする（5列から4列へ変更） */
@@ -974,7 +975,7 @@ p.lead-text {
     grid-template-columns: repeat(2, 1fr); 
     gap: 20px; */
 
-    margin-top: 100px;
+    margin-top: 10px;
     display: flex;
     flex-wrap: wrap; /* 幅が足りなくなったら次の行に折り返す */
     
@@ -1117,7 +1118,7 @@ p.lead-text {
     gap: 15px;
     /* background-color: var(--panel-color);  */
     font-family: 'Courier New', Courier, monospace;
-    font-family: 'Consolas', 'Monaco', 'Andale Mono', monospace;
+    font-family: 'Consolas', 'Monaco', 'Andale Mono', monospace;   
 }
 
 /* 通常のカードスタイル（背景は暗く均一に固定して文字を引き立てる） */
@@ -1131,7 +1132,35 @@ p.lead-text {
     flex-direction: column;
     transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
     position: relative;
+
+    opacity: 0;
+    transform: translateY(20px);
+    /* animation: fadeInUp 0.6s ease forwards; */
 }
+.dashboard-section.is-revealed .dashboard-grid .card {
+    animation: fadeInUp 0.6s ease 0.9s forwards;
+}
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 1個ずつ遅延（タイムラグ）を発生させる */
+.dashboard-section.is-revealed .dashboard-grid .card:nth-child(1)  { animation-delay: 0.1s; }
+.dashboard-section.is-revealed .dashboard-grid .card:nth-child(2)  { animation-delay: 0.2s; }
+.dashboard-section.is-revealed .dashboard-grid .card:nth-child(3)  { animation-delay: 0.3s; }
+.dashboard-section.is-revealed .dashboard-grid .card:nth-child(4)  { animation-delay: 0.4s; }
+.dashboard-section.is-revealed .dashboard-grid .card:nth-child(5)  { animation-delay: 0.5s; }
+.dashboard-section.is-revealed .dashboard-grid .card:nth-child(6)  { animation-delay: 0.6s; }
+.dashboard-section.is-revealed .dashboard-grid .card:nth-child(7)  { animation-delay: 0.7s; }
+.dashboard-section.is-revealed .dashboard-grid .card:nth-child(8)  { animation-delay: 0.8s; }
+.dashboard-section.is-revealed .dashboard-grid .card:nth-child(9)  { animation-delay: 0.9s; }
+.dashboard-section.is-revealed .dashboard-grid .card:nth-child(10) { animation-delay: 1.0s; }
+.dashboard-section.is-revealed .dashboard-grid .card:nth-child(11) { animation-delay: 1.1s; }
+.dashboard-section.is-revealed .dashboard-grid .card:nth-child(12) { animation-delay: 1.2s; }
+
 .card::before {
     content: "";
     position: absolute;
@@ -2010,7 +2039,7 @@ h2 {
     }
     .card {
         justify-content: space-between;
-        padding: 5px 15px;
+        padding: 10px 15px;
         flex-direction: row;
     }
     .card .label {
