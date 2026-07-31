@@ -2,7 +2,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     // ==========================================================================
-    // 演出B：ダッシュボードの数値をガシャガシャ動かしてカウントアップ
+    // ダッシュボードの数値をカウントアップ
     // ==========================================================================
     const dashboardCards = document.querySelectorAll('.dashboard-grid .card');
     
@@ -44,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
     
     const observerOptions = {
         root: null, // 画面（ビューポート）を基準にする
-        /* ★ここが重要！
+        /* 
            「0px 0px -20% 0px」にすることで、画面の底から「20%」上がった位置に
            見えない境界線（トリガーライン）を引き、そこに要素の頭が触れた瞬間に起動します。
         */
@@ -98,3 +98,108 @@ const bg = document.getElementById('target-bg');
             // 画像を動かす
             bg.style.transform = `translate(${moveX}px, ${moveY}px)`;
         });
+
+// ==========================================================================
+// スクロール
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+    const hero = document.querySelector('.hero');
+    const toTopBtn = document.getElementById('to-top-btn');
+    const header = document.getElementById('header');
+    const logo = document.getElementById('logo');
+    const nav = document.getElementById('btn-nav-apply');
+
+    if(hero && toTopBtn) {
+        window.addEventListener('scroll', () => {
+            const heroBottom = hero.getBoundingClientRect().bottom + window.scrollY;
+            const scrollPosition = window.scrollY;
+
+            if(scrollPosition > heroBottom) {
+                toTopBtn.classList.add('is-active');
+                header.classList.add('is-active');
+                logo.classList.add('is-active');
+                nav.classList.add('is-active');
+            }else{
+                toTopBtn.classList.remove('is-active');
+                header.classList.remove('is-active');
+                logo.classList.remove('is-active');
+                nav.classList.remove('is-active');
+            }
+        });
+
+        toTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+});
+// ==========================================================================
+// タイピング
+// ==========================================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+    const typingTextEl = document.getElementById('typing-text');
+    const introLoader = document.getElementById('intro-loader');
+    const glassEl = document.querySelector('.glass');
+
+    // 表示したいテキスト
+    const message = "[INITIALIZING: PROJECT_PANTA_RHEI...]\n[LOADING MARS HABITATION DATA...]";
+    let charIndex = 0;
+
+    // 1文字ずつタイピング表示する関数
+    function typeText() {
+        if (charIndex < message.length) {
+            typingTextEl.textContent += message.charAt(charIndex);
+            charIndex++;
+            setTimeout(typeText, 40); // 文字が出現するスピード（ミリ秒）
+        } else {
+            // すべての文字が表示し終わったあとの処理
+            setTimeout(() => {
+                // 1. ローダーをフェードアウト
+                introLoader.classList.add('is-loaded');
+
+                // 2. ローダーが消えたタイミングで .glass のアニメーションを開始
+                setTimeout(() => {
+                    if (glassEl) {
+                        glassEl.classList.add('is-animate');
+                    }
+                }, 400); // ローダーのフェードアウト途中に開始
+            }, 600); // すべて表示されたあとに停止しておく時間
+        }
+    }
+
+    // タイピング開始
+    typeText();
+});
+
+// ==========================================================================
+// ハンバーガーメニューの開閉制御
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+    const hamburger = document.getElementById('hamburger');
+    const spMenu = document.getElementById('sp-menu');
+    const spLinks = document.querySelectorAll('.sp-link');
+
+    const closeMenu = () => {
+        if (hamburger && spMenu) {
+            hamburger.classList.remove('is-active');
+            spMenu.classList.remove('is-active');
+            document.body.style.overflow = '';
+        }
+    };
+
+    if (hamburger && spMenu) {
+        hamburger.addEventListener('click', () => {
+            const isOpen = spMenu.classList.toggle('is-active');
+            hamburger.classList.toggle('is-active', isOpen);
+            document.body.classList.toggle('menu-open', isOpen);
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+        });
+
+        spLinks.forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+    }
+});
