@@ -13,21 +13,60 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header class="header">
-        <div class="logo">PROJECT PANTA RHEI</div>
+    <header id="header" class="header">
+        <div id="logo" class="logo"><a href="index.html">PROJECT PANTA RHEI</a></div>
         <nav class="nav-links">
-            <a href="#mission">ミッション概要</a>
+            <a href="#mission">計画概要</a>
+            <a href="#roadmap">ロードマップ</a>
+            <a href="#dashboard">リアルタイム</a>
             <a href="#theseus">宇宙船テセウス</a>
             <a href="#vision">居住ビジョン</a>
-            <a href="#requirements">応募要件</a>
-            <a href="#faq">FAQ</a>
+            <!-- <a href="#requirements">応募要件</a> -->
+            <!-- <a href="#faq">FAQ</a> -->
         </nav>
-        <a href="#requirements" class="btn-nav-apply">応募フォーム</a>
-    </header>
 
+        <div class="nav-right-group">
+            <a href="#requirements" id="btn-nav-apply" class="btn-nav-apply">応募要件</a>
+            
+            <button id="hamburger" class="hamburger" aria-label="メニューを開閉する">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+    <!-- スマホ用メニュー -->
+    <nav id="sp-menu" class="sp-menu">
+        <h2>ノードセクション / NODE SECTION</h2>
+        <br>
+        <div class="status-tag-container">
+            <div class="hero-status-tag">[MODE: SECTION_ACCESS]</div>
+        </div>
+        <br>
+        <div class="sp-menu-panel">
+            <div class="node-section">SECTION</div>
+            <div class="sp-menu-inner">
+                <a href="#mission" class="sp-link">ミッション概要</a>
+                <a href="#roadmap" class="sp-link">ロードマップ</a>
+                <a href="#dashboard" class="sp-link">リアルタイム</a>
+                <a href="#theseus" class="sp-link">宇宙船テセウス</a>
+                <a href="#vision" class="sp-link">居住ビジョン</a>
+                <a href="#requirements" class="sp-link">応募要件</a>
+                <a href="#investor" class="sp-link">スポンサー企業</a>
+            </div>
+        </div>
+    </nav>
     <main>
+        <button id="to-top-btn" class="to-top-btn" aria-label="トップに戻る">
+            <span class="btn-arrow">▲</span>
+            <span class="btn-nextmo">TOP</span>
+        </button>
         <section class="hero">
             <div class="bg-image" id="target-bg"></div>
+            <!-- タイピング -->
+            <div id="intro-loader" class="intro-loader">
+                <div class="loader-text" id="typing-text"></div>
+            </div>
             <div class="glass">
                 <div class="hero-content">
                     <div class="hero-status-tag">[CLASSIFIED: GLOBAL COSMOS MISSION]</div>
@@ -94,7 +133,7 @@
             </section>
 
             <section id="roadmap" class="roadmap-section">
-                <h2>Roadmap / ロードマップ</h2>
+                <h2>ロードマップ / Roadmap</h2>
                 <br>
                 <div class="status-tag-container">
                     <div class="hero-status-tag">[SEQUENCE_PHASE: 01-04]</div>
@@ -104,24 +143,32 @@
 
                 <div class="roadmap-container">
                     <div class="step step-1">
+                        <span class="corner-top-left"></span>
+                        <span class="corner-bottom-right"></span>
                         <span>01</span>
                         <h3>居住者選抜</h3>
                         <p>適性検査と訓練</p>
                     </div>
 
                     <div class="step step-2">
+                        <span class="corner-top-left"></span>
+                        <span class="corner-bottom-right"></span>
                         <span>02</span>
                         <h3>出発</h3>
                         <p>地球周回軌道離脱</p>
                     </div>
 
                     <div class="step step-3">
+                        <span class="corner-top-left"></span>
+                        <span class="corner-bottom-right"></span>
                         <span>03</span>
                         <h3>到着</h3>
                         <p>火星周回軌道投入</p>
                     </div>
 
                     <div class="step step-4">
+                        <span class="corner-top-left"></span>
+                        <span class="corner-bottom-right"></span>
                         <span>04</span>
                         <h3>居住開始</h3>
                         <p>第1ドーム入居</p>
@@ -170,7 +217,7 @@
                 </div>
             </section>
 
-            <section class="dashboard-section">
+            <section id="dashboard" class="dashboard-section">
                 <h2>リアルタイム・ダッシュボード / LIVE MONITORING</h2>
                 <br>
                 <div class="status-tag-container">
@@ -247,10 +294,9 @@
                     <div class="hero-status-tag">[REGISTRY: TSV-02_THESEUS]</div>
                 </div>
                 <p class="lead-text indent">長い宇宙の旅において、乗組員とすべての居住者が安全に暮らせるよう設計された次世代の輸送艦テセウス。
-自動で稼働するシステムが船内を完全管理し、地球を出発してから火星に到着するまで高い安全性を保ち続ける。</p>
-
+                                            自動で稼働するシステムが船内を完全管理し、地球を出発してから火星に到着するまで高い安全性を保ち続ける。</p>
                 <div class="theseus-concept">
-                    <h3>PROJECT CONCEPT: 「テセウスのパラドックス」の具現化</h3></p>
+                    <h3>PROJECT CONCEPT:<br>「テセウスのパラドックス」の具現化</h3></p>
                     <p class="indent">航行中にすべての部品が置き換わった船は、最初と同じ船なのか。— 我々が乗る「テセウス」はこの問いへの答えです。<br>
                     <p class="indent">地球から持ち出すのは、純粋なデータと遺伝子、そして記憶のみ。片道8ヶ月の航行の間に、船体は火星の過酷な環境に適応するため、現地からあらかじめ射出されたナノマテリアルと3Dプリント技術によって<strong>「内側から段階的に火星仕様へと再構築（オーバーライド）」</strong>されていきます。<br></p>
                     <p class="indent">火星に到着する頃、この船は「地球の船」ではなく、完全に「火星の揺りかご」へと生まれ変わっています。</p>
@@ -375,8 +421,8 @@
                     <h3>募集条件</h3>
                     <dl>
                         <dt>身体的条件</dt>
-                        <dd>年齢制限：40歳まで（推奨）</dd>
-                        <dd>健康状態：低重力環境（地球の約38%）に耐えうる頑健な肉体</dd>
+                        <dd>年齢制限：40歳まで（推奨）<br>
+                            健康状態：低重力環境（地球の約38%）に耐えうる頑健な肉体</dd>
 
                         <dt>精神的条件</dt>
                         <dd>数年にわたる宇宙船内および閉鎖空間での生活に耐えうるメンタリティー</dd>
@@ -434,6 +480,7 @@
                             <div class="logo-placeholder">UEA <small>SPACE DEVELOPMENT</small></div>
                             <div class="share-bar"><div class="fill" style="width: 45%;"></div></div>
                             <span class="corp-id">OPERATIONAL INVOLVEMENT // ID: 001-CORP</span>
+                            <span class="corner-bottom-right"></span>
                         </div>
 
                         <div class="logo-card tier1-card">
@@ -441,6 +488,7 @@
                             <div class="logo-placeholder">TACHIBANA <small>HEAVY INDUSTRIES</small></div>
                             <div class="share-bar"><div class="fill" style="width: 30%;"></div></div>
                             <span class="corp-id">OPERATIONAL INVOLVEMENT // ID: 002-CORP</span>
+                            <span class="corner-bottom-right"></span>
                         </div>
 
                     </div>
