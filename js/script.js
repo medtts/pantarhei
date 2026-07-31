@@ -38,27 +38,51 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
+// document.addEventListener("DOMContentLoaded", () => {
+//     // 監視対象のセクションをすべて指定
+//     const sections = document.querySelectorAll('.mission-section, .roadmap-section, .dashboard-section, .vision-section, .risk-section, .requirements-section, .theseus-section, .investor-section');
+    
+//     const observerOptions = {
+//         root: null, // 画面（ビューポート）を基準にする
+//         /* 
+//            「0px 0px -20% 0px」にすることで、画面の底から「20%」上がった位置に
+//            見えない境界線（トリガーライン）を引き、そこに要素の頭が触れた瞬間に起動します。
+//         */
+//         rootMargin: "0px 0px -40% 0px", 
+//         threshold: 0 // 要素の頭（1ピクセル目）がラインに触れたら即実行
+//     };
+
+//     const sectionObserver = new IntersectionObserver((entries, observer) => {
+//         entries.forEach(entry => {
+//             // 要素の頭が指定位置に到達したら
+//             if (entry.isIntersecting) {
+//                 // クラスを付与して、CSSのアニメーションを一気に起動（すべて表示）
+//                 entry.target.classList.add('is-revealed');
+//                 // 一度表示したら、何度もパチパチしないように監視を解除
+//                 observer.unobserve(entry.target);
+//             }
+//         });
+//     }, observerOptions);
+
+//     // すべてのセクションの監視を開始
+//     sections.forEach(section => {
+//         sectionObserver.observe(section);
+//     });
+// });
 document.addEventListener("DOMContentLoaded", () => {
     // 監視対象のセクションをすべて指定
     const sections = document.querySelectorAll('.mission-section, .roadmap-section, .dashboard-section, .vision-section, .risk-section, .requirements-section, .theseus-section, .investor-section');
     
     const observerOptions = {
-        root: null, // 画面（ビューポート）を基準にする
-        /* 
-           「0px 0px -20% 0px」にすることで、画面の底から「20%」上がった位置に
-           見えない境界線（トリガーライン）を引き、そこに要素の頭が触れた瞬間に起動します。
-        */
+        root: null,
         rootMargin: "0px 0px -40% 0px", 
-        threshold: 0 // 要素の頭（1ピクセル目）がラインに触れたら即実行
+        threshold: 0
     };
 
     const sectionObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
-            // 要素の頭が指定位置に到達したら
             if (entry.isIntersecting) {
-                // クラスを付与して、CSSのアニメーションを一気に起動（すべて表示）
                 entry.target.classList.add('is-revealed');
-                // 一度表示したら、何度もパチパチしないように監視を解除
                 observer.unobserve(entry.target);
             }
         });
@@ -68,6 +92,21 @@ document.addEventListener("DOMContentLoaded", () => {
     sections.forEach(section => {
         sectionObserver.observe(section);
     });
+
+    /* 
+      【追加】ロード画面が明けたとき、すでに画面内にあるセクションを強制的に光らせる（または
+      ロード画面が完全に消えるミリ秒に合わせて setTimeout の時間を調整してください）
+    */
+    setTimeout(() => {
+        sections.forEach(section => {
+            const rect = section.getBoundingClientRect();
+            // セクションの頭が画面の高さ（window.innerHeight）より上にある＝すでに画面内（または通過済み）
+            if (rect.top < window.innerHeight * 0.8) {
+                section.classList.add('is-revealed');
+                sectionObserver.unobserve(section);
+            }
+        });
+    }, 500); // ロード画面が消える大体の時間（ミリ秒）に合わせて調整してください
 });
 
 
