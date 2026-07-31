@@ -67,6 +67,46 @@ body {
   text-indent: 1em; /* 1文字分の字下げ */
 }
 
+.to-top-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999;
+    background: #fff;
+    border: 1px solid var(--panelframe-color);
+    color: var(--hitext-color);
+    width: 50px;
+    height: 50px;
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 0 10px var(--boxshadow-color);
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+.to-top-btn .btn-arrow {
+    font-size: 12px;
+    line-height: 1;
+}
+.to-top-btn .btn-text {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+}
+.to-top-btn.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+.to-top-btn:hover {
+    transform: translateY(-2px);
+}
+
 /* コンテナ共通設定 */
 .mission-section,
 .roadmap-section,
@@ -202,9 +242,31 @@ p.lead-text {
     padding: 30px 25px;
     border-radius: 4px;
     border: 1px solid var(--panelframe-color);
-    position: relative;
-    overflow: hidden;
+    /* overflow: hidden; */
     transition: all 0.3s ease;
+    position: relative;
+}
+.facility-card::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--hitext-color);
+    border-left: 2px solid var(--hitext-color);
+    pointer-events: none; 
+}
+.facility-card::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 8px;
+    height: 8px;
+    border-bottom: 2px solid var(--hitext-color);
+    border-right: 2px solid var(--hitext-color);
+    pointer-events: none;
 }
 
 .facility-card:hover {
@@ -222,9 +284,7 @@ p.lead-text {
     background-color: rgba(255, 255, 255, 0.1);
     transition: background-color 0.3s ease;
 }
-.facility-card:hover .card-edge {
-    /* background-color: var(--primary-color); */
-}
+
 
 .facility-id {
     font-family: 'Courier New', monospace;
@@ -237,10 +297,12 @@ p.lead-text {
 
 .facility-card h3 {
     font-size: 1.25rem;
-    color: var(--text-color);
+    color: var(--hitext-color);
+    border-bottom: 1px solid var(--text-muted);
     margin-top: 0;
     margin-bottom: 15px;
 }
+
 
 .facility-card .flavor {
     font-size: 0.9rem;
@@ -258,26 +320,44 @@ p.lead-text {
     left: 0;
     width: 100%;
     height: 70px;
-    /* background-color: rgba(13, 15, 18, 0.85); */
-    backdrop-filter: blur(2px); /* すりガラス効果 */
-    /* border-bottom: 1px solid rgba(255, 87, 34, 0.2); */
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 0 5%;
     z-index: 1000;
 }
+.header.is-active {
+    border-bottom: 1px solid var(--panelframe-color);
+    backdrop-filter: blur(4px); /* すりガラス効果 */
+    background-color: var(--panel-color);
+}
 
 .logo {
+    padding-left: 3px;
     font-size: 1.3rem;
     font-weight: bold;
     letter-spacing: 0.2em;
     color: var(--primary-color);
     /* text-shadow: 0 0 8px rgba(255, 87, 34, 0.5); */
+    background: rgba(255, 255, 255, 0.5);
+    background: var(--primary-color);
+    color: #fff;
+}
+.logo.is-active {
+    background: rgba(255, 255, 255, 0.5);
+    background: var(--primary-color);
+    color: #fff;
+    box-shadow: 3px 3px 1px var(--boxshadow-color);
+}
+.logo a {
+    text-decoration: none;
+    color: #fff;
 }
 
 .nav-links a {
-    color: var(--text-color);
+    color: #fff;
+    text-shadow: 0 0 5px var(--text-muted);
+    /* background: var(--text-color); */
     text-decoration: none;
     margin: 0 5px;
     font-size: 0.85rem;
@@ -288,26 +368,39 @@ p.lead-text {
 .nav-links a:hover {
     color: var(--accent-color);
 }
+.header.is-active .nav-links a {
+    color: var(--text-color);
+    text-shadow: none;
+}
+.header.is-active .nav-links a:hover {
+    text-shadow: 0 0 5px var(--text-muted);
+    color: var(--accent-color);
+}
 
 .btn-nav-apply {
     background-color: transparent;
-    border: 1px solid var(--accent-color);
-    color: var(--accent-color);
-    padding: 8px 16px;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 6px 12px;
     text-decoration: none;
-    font-size: 0.85rem;
+    font-size: 0.75rem;
     border-radius: 4px;
     transition: all 0.3s ease;
     box-shadow: 0 0 5px rgba(0, 243, 255, 0.2);
 }
 
 .btn-nav-apply:hover {
-    background-color: var(--accent-color);
-    color: var(--bg-color);
-    box-shadow: 0 0 15px var(--accent-color);
+    background-color: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 0 10px var(--boxshadow-color);
     font-weight: bold;
 }
-
+.btn-nav-apply.is-active {
+    /* background: var(--text-muted); */
+}
+.btn-nav-apply.is-active:hover {
+    background-color: var(--primary-color);
+}
 
 /* ==========================================================================
    6. ヒーローセクション（ファーストビュー）
@@ -343,6 +436,42 @@ p.lead-text {
     /* min-height: 90vh; */
 }
 
+/* ==========================================================================
+   オープニング・タイピングローダー
+   ========================================================================== */
+.intro-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #06090e; /* ヒーローと同じ宇宙の黒 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.loader-text {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 1rem;
+    color: var(--accent-color);
+    letter-spacing: 0.2em;
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+    white-space: pre-wrap;
+}
+
+/* ローダー非表示用クラス */
+.intro-loader.is-loaded {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   .glass のアニメーション制御変更
+   ========================================================================== */
 .glass {
     position: absolute;
     top: 85px;
@@ -370,6 +499,11 @@ p.lead-text {
     overflow: hidden;
     transform: scaleX(0);
     transform-origin: center;
+    /* animation: glass-expand 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; */
+    animation: none;
+}
+/* クラスが付与されたときに初めてアニメーションを発火 */
+.glass.is-animate {
     animation: glass-expand 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 /* .glass が幅0→通常幅に広がるアニメーション */
@@ -575,7 +709,7 @@ p.lead-text {
     opacity: 0;
     transform: translateY(30px);
     filter: blur(4px);
-    animation: heroAssemble 1.0s ease-out 0.9s forwards;
+    animation: heroAssemble 1.0s ease-out 5.0s forwards;
 }
 
 @keyframes heroAssemble {
@@ -607,7 +741,31 @@ p.lead-text {
     padding: 10px;
     background: var(--panel-color);
     border: 1px solid var(--panelframe-color);
+    position: relative;
 }
+.roadmap-main-visual-wrap::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--hitext-color);
+    border-left: 2px solid var(--hitext-color);
+    pointer-events: none; 
+}
+.roadmap-main-visual-wrap::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 8px;
+    height: 8px;
+    border-bottom: 2px solid var(--hitext-color);
+    border-right: 2px solid var(--hitext-color);
+    pointer-events: none;
+}
+
 .roadmap-main-visual {
     position: relative;
     
@@ -629,15 +787,14 @@ p.lead-text {
     height: 100%; /* ワイドで映画的な迫力のある高さ */
     object-fit: cover;
     display: block;
-    opacity: 0.9;
-    filter: brightness(0.9) contrast(1.1) saturate(1.1);
-    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+    filter: brightness(1) contrast(1.0) saturate(1.3);
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 /* マウスホバーで吸い込まれるように画像が奥に動くSF演出 */
 .roadmap-main-visual:hover .roadmap-hero-img {
-    transform: scale(1.03);
-    opacity: 1;
+    transform: scale(1.05);
+    filter: brightness(1) contrast(1.0) saturate(1.5);
 }
 
 /* 画像の上下に重なる、コックピットの計器（HUD）演出 */
@@ -734,7 +891,28 @@ p.lead-text {
     box-shadow: 0 0 15px rgba(0, 243, 255, 0.08);
     transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s ease, box-shadow 0.3s ease;
 }
-
+/* .roadmap-container .step::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--hitext-color);
+    border-left: 2px solid var(--hitext-color);
+    pointer-events: none; 
+}
+.roadmap-container .step::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 8px;
+    height: 8px;
+    border-bottom: 2px solid var(--hitext-color);
+    border-right: 2px solid var(--hitext-color);
+    pointer-events: none;
+} */
 
 
 /* --------------------------------------------------------------------------
@@ -778,7 +956,7 @@ p.lead-text {
     color: var(--text-muted);
     /* text-shadow: 0 0 8px rgba(0, 243, 255, 0.5); */
     display: block;
-    margin-bottom: 5px;
+    /* margin-bottom: 5px; */
 }
 .roadmap-container .step h3 {
     font-size: 1.1rem;
@@ -835,6 +1013,29 @@ p.lead-text {
     /* display: flex;
     flex-direction: column;
     justify-content: space-between; */
+    position: relative;
+}
+.transit-data-panel::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--hitext-color);
+    border-left: 2px solid var(--hitext-color);
+    pointer-events: none;
+}
+.transit-data-panel::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 8px;
+    height: 8px;
+    border-bottom: 2px solid var(--hitext-color);
+    border-right: 2px solid var(--hitext-color);
+    pointer-events: none;
 }
 
 /* マウスが乗った時に画面の輝度が上がる演出 */
@@ -866,15 +1067,15 @@ p.lead-text {
 .transit-data-panel .data-grid {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 24px;
 }
 
 .transit-data-panel .data-box {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid rgba(0, 243, 255, 0.08);
-    padding-bottom: 12px;
+    border-bottom: 1px dotted var(--text-muted);
+    padding-bottom: 2px;
 }
 
 .transit-data-panel .data-box:last-child {
@@ -929,7 +1130,32 @@ p.lead-text {
     display: flex;
     flex-direction: column;
     transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    position: relative;
 }
+.card::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--text-muted);
+    border-left: 2px solid var(--text-muted);
+    pointer-events: none; 
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 8px;
+    height: 8px;
+    border-bottom: 2px solid var(--text-muted);
+    border-right: 2px solid var(--text-muted);
+    pointer-events: none;
+}
+
 .card:hover {
     transform: translateY(-2px);
     box-shadow: 0 0 20px var(--boxshadow-color);
@@ -1008,20 +1234,28 @@ p.lead-text {
     box-shadow: inset 0 0 20px rgba(0, 243, 255, 0.05);
 }
 
-/* .theseus-concept::before {
-    content: '';
+.theseus-concept::before {
+    content: "";
     position: absolute;
-    top: -1px; left: -1px; width: 15px; height: 15px;
-    border-top: 3px solid var(--panelframe-color);
-    border-left: 3px solid var(--panelframe-color);
+    top: -1px;
+    left: -1px;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--hitext-color);
+    border-left: 2px solid var(--hitext-color);
+    pointer-events: none;
 }
 .theseus-concept::after {
-    content: '';
+    content: "";
     position: absolute;
-    bottom: -1px; right: -1px; width: 15px; height: 15px;
-    border-bottom: 3px solid var(--panelframe-color);
-    border-right: 3px solid var(--panelframe-color);
-} */
+    bottom: -1px;
+    right: -1px;
+    width: 8px;
+    height: 8px;
+    border-bottom: 2px solid var(--hitext-color);
+    border-right: 2px solid var(--hitext-color);
+    pointer-events: none;
+}
 
 .theseus-concept h3 {
     color: var(--hitext-color);
@@ -1031,19 +1265,9 @@ p.lead-text {
     margin-bottom: 20px;
     display: flex;
     align-items: center;
+    border-bottom: 1px solid var(--text-muted);
 }
 
-.theseus-concept h3::before {
-    content: '';
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    background-color: var(--hitext-color);
-    border-radius: 50%;
-    margin-right: 12px;
-    box-shadow: 0 0 8px var(--hitext-color);
-    animation: pulse-blue 2s infinite; /* ★ここも pulse-blue に修正 */
-}
 
 /* 船内施設グリッド */
 .theseus-facilities {
@@ -1069,13 +1293,13 @@ p.lead-text {
     height: 380px;      
     object-fit: cover;  
     display: block;
-    opacity: 0.85;       
-    filter: saturate(1.1) contrast(1.1); 
-    transition: opacity 0.3s ease;
+    filter: brightness(1) contrast(1.0) saturate(1.3);
+    transition: transform 0.6s ease;
 }
 
 .theseus-visual-frame:hover .theseus-img {
-    opacity: 1;
+    transform: scale(1.05);
+    filter: brightness(1) contrast(1.0) saturate(1.5);
 }
 
 .monitor-hud {
@@ -1125,16 +1349,40 @@ p.lead-text {
 
 .vision-grid article {
     background-color: var(--panel-color);
-    padding: 30px;
+    padding: 30px 40px;
     border-radius: 2px;
     border: 1px solid var(--panelframe-color);
     transition: transform 0.3s ease, border-color 0.3s ease;
+    position: relative;
 }
 
 .vision-grid article:hover {
     transform: translateY(-5px);
     box-shadow: 0 0 20px var(--boxshadow-color);
     /* border-color: rgba(255, 87, 34, 0.4); */
+}
+.vision-grid article::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--hitext-color);
+    border-left: 2px solid var(--hitext-color);
+    pointer-events: none; 
+}
+
+.vision-grid article::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 8px;
+    height: 8px;
+    border-bottom: 2px solid var(--hitext-color);
+    border-right: 2px solid var(--hitext-color);
+    pointer-events: none;
 }
 
 .vision-grid h3 {
@@ -1143,7 +1391,7 @@ p.lead-text {
     margin-top: 0;
     margin-bottom: 15px;
     border-bottom: 1px solid var(--text-muted);
-    padding-bottom: 20px;
+    /* padding-bottom: 20px; */
 }
 
 .vision-grid p strong {
@@ -1175,15 +1423,38 @@ p.lead-text {
     /* border: 1px solid rgba(255, 255, 255, 0.05); */
     border: 1px solid var(--panelframe-color);
     transition: transform 0.3s ease, border-color 0.3s ease;
+    position: relative;
 }
 .risk-grid div:hover {
     box-shadow: 0 0 20px var(--boxshadow-color);
     transform: translateY(-2px);
 }
+.risk-grid div::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--alert-color);
+    border-left: 2px solid var(--alert-color);
+    pointer-events: none; 
+}
+.risk-grid div::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 8px;
+    height: 8px;
+    border-bottom: 2px solid var(--alert-color);
+    border-right: 2px solid var(--alert-colors);
+    pointer-events: none;
+}
 
 .risk-grid h4 {
     color: var(--alert-color);
-    font-size: 1.2rem;
+    font-size: 1.4rem;
     margin-top: 0;
     margin-bottom: 20px;
     border-bottom: 1px solid var(--text-muted);
@@ -1453,6 +1724,15 @@ p.lead-text {
     border-top: 2px solid var(--hitext-color);
     border-left: 2px solid var(--hitext-color);
 }
+.corner-bottom-right {
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 8px;
+    height: 8px;
+    border-bottom: 2px solid var(--hitext-color);
+    border-right: 2px solid var(--hitext-color);
+}
 
 /* ==========================================================================
    15. フッター
@@ -1555,8 +1835,9 @@ p.lead-text {
     }
     .transit-data-panel .data-box {
         border-right: none;
-        border-bottom: 1px solid rgba(0, 243, 255, 0.1);
-        padding-bottom: 10px;
+        border-bottom: 1px dotted var(--text-muted);
+        padding-bottom: 0px;
+        margin-bottom: 5px;
     }
     .transit-data-panel .data-box:last-child {
         border-bottom: none;
@@ -1630,8 +1911,8 @@ h2 {
     }
     .btn-nav-apply {
         /* margin-right: 10px; */
-        font-size: 12px;
-        padding: 5px 20px;
+        font-size: 0.7rem;
+        padding: 4px 10px;
         white-space: nowrap;
     }
     .hero {
@@ -1826,5 +2107,239 @@ h2 {
         padding: 40px 0;
         height: auto;
         min-height: auto;
+    }
+}
+
+/* ==========================================================================
+   ハンバーガーメニュー & スマホ用メニューのスタイル
+   ========================================================================== */
+
+/* デフォルト（PC）では非表示 */
+.hamburger,
+.sp-menu {
+    display: none;
+}
+/* 画面幅が969px以上（デスクトップ表示）になったとき、強制的にスクロールを復活させる */
+@media (min-width: 969px) {
+    body, html {
+        overflow: auto !important;
+        height: auto !important;
+    }
+}
+
+/* スマホ・タブレット表示時（必要に応じてブレイクポイントを調整） */
+@media (max-width: 968px) {
+    body.menu-open .header,
+    body.menu-open .header.is-open {
+        background-color: #ffffff;
+        border-bottom: 1px solid var(--panelframe-color);
+    }
+    header,
+    .header {
+        overflow: visible !important; /* はみ出しを許可してボタンを消さないようにする */
+        /* position: relative !important; */
+        z-index: 9999 !important;     /* ヘッダー全体を最前面にする */
+
+        
+    }
+    /* 1. 応募要件ボタンとハンバーガーをまとめるグループ */
+    .nav-right-group {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        position: relative;
+        z-index: 9999; /* 最前面に固定 */
+    }
+
+    /* 2. 応募要件ボタンの調整 */
+    #btn-nav-apply {
+        margin-right: 20px;
+        /* border-top-right-radius: 0;
+        border-bottom-right-radius: 0; */
+    }
+
+    /* 3. ハンバーガーボタンの外観 */
+    .hamburger {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 22px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        position: relative;
+        z-index: 9999;
+    }
+
+    /* 4. ハンバーガーの線 */
+    .hamburger span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background-color: var(--hitext-color);
+        transition: transform 0.3s ease, opacity 0.3s ease;
+        box-shadow: 0 0 5px var(--boxshadow-color);
+        position: relative;
+        z-index: 9999;
+    }
+
+    /* 5. アクティブ時の変形（バツ印） */
+    .hamburger.is-active span:nth-child(1) {
+        transform: translateY(10px) rotate(45deg);
+    }
+    .hamburger.is-active span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.is-active span:nth-child(3) {
+        transform: translateY(-10px) rotate(-45deg);
+    }
+
+    /* 6. スマホ用メニュー展開画面 */
+    .sp-menu {
+        display: flex;
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100vw;
+        height: calc(100vh - 70px);
+        background-color: rgba(255, 255, 255, 0.75);
+        background: linear-gradient(to bottom, #D6DCE2, #EADCD2) no-repeat;
+        backdrop-filter: blur(8px);
+        z-index: 8888; /* ハンバーガー(9999)よりも必ず低くする */
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.4s ease, visibility 0.4s ease;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .sp-menu h2 {
+        margin: 0px 20px;
+        /* margin-top: 40px !important; */
+    }
+    
+    .node-section {
+        display: block;
+        text-align: center;
+        /* width: auto; */
+        background: var(--primary-color);
+        color: #fff;
+        padding: 0 5px;
+        margin-bottom: 10px;
+        margin-right: 100px;
+        margin-left: -20px;
+    }
+
+    .sp-menu.is-active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .sp-menu-panel {
+        width: 80%;
+        height: auto;
+        background: var(--panel-color);
+        border: 1px solid var(--panelframe-color);
+        border-radius: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        flex-direction: column;
+        padding: 40px 30px;
+
+        /* ▼ アニメーション用の設定を追加 */
+        transform-origin: top left;    /* 左上を拡大・縮小の起点にする */
+        transform: scale(0);           /* 閉じた状態（サイズ0） */
+        opacity: 0;                    /* 閉じたときは透明 */
+        transition: transform 0.4s ease, opacity 0.3s ease; 
+    }
+    /* メニューが開いたとき（パネルを左上から右下へ展開） */
+    .sp-menu.is-active .sp-menu-panel {
+        transform: scale(1);           /* 等倍（元のサイズ）に広げる */
+        opacity: 1;                    /* 不透明にする */
+    }
+    .sp-menu-panel::before {
+        content: "";
+        position: absolute;
+        top: -1px;  
+        left: -1px;
+        width: 12px;
+        height: 12px;
+        border-top: 2px solid var(--hitext-color, #00f3ff);
+        border-left: 2px solid var(--hitext-color, #00f3ff);
+        pointer-events: none; 
+        
+    }
+    .sp-menu-panel::after {
+        content: "";
+        position: absolute;
+        bottom: -1px; 
+        right: -1px;
+        width: 12px;
+        height: 12px;
+        border-bottom: 2px solid var(--hitext-color, #00f3ff);
+        border-right: 2px solid var(--hitext-color, #00f3ff);
+        pointer-events: none;
+    }
+
+    .sp-menu-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        text-align: left;
+        position: relative;
+        padding-left: 35px; /* 枝と幹が入るスペースを空ける */
+    }
+    .sp-menu-inner::before {
+        content: "";
+        position: absolute;
+        top: -10px;       /* 最初のリンクの真ん中付近に調整 */
+        bottom: 016px;    /* 最後のリンクの真ん中付近に調整 */
+        left: 12px;
+        width: 2px;
+        background-color: var(--hitext-color);
+        /* box-shadow: 0 0 5px var(--hitext-color, #00f3ff); */
+    }
+
+    .sp-menu .sp-link {
+        color: var(--text-color);
+        text-decoration: none;
+        font-size: 1.1rem;
+        letter-spacing: 0.15em;
+        font-family: 'Consolas', 'Monaco', monospace;
+        transition: color 0.3s ease;
+        position: relative; /* L字の基準位置にするため必要 */
+        display: inline-block;
+        padding-left: 5px; /* L字が入る分の余白を左に空ける */
+    }
+    /* 各項目の左側にL字のラインを表示 */
+    .sp-menu .sp-link::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: -23px; /* 幹からテキストまでの距離 */
+        width: 15px;  /* 横線の長さ */
+        height: 2px;
+        background-color: var(--hitext-color);
+        /* box-shadow: 0 0 5px var(--hitext-color, #00f3ff); */
+        transform: translateY(-50%);
+    }
+
+    .sp-menu .sp-link:hover {
+        color: var(--hitext-color);
+        text-shadow: 0 0 8px var(--boxshadow-color);
+    }
+
+    .sp-menu .sp-apply-link {
+        color: var(--primary-color);
+        border: 1px solid var(--primary-color);
+        padding: 10px 30px;
+        border-radius: 4px;
+        margin-top: 10px;
     }
 }
